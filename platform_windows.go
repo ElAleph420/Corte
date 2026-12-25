@@ -203,7 +203,7 @@ func openDefault(path string) error {
 	}
 	return nil
 }
-func openApp(url string) error {
+func launchApp(url string) error {
 	for _, base := range []string{"ProgramFiles(x86)", "ProgramFiles"} {
 		if os.Getenv(base) == "" {
 			continue
