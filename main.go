@@ -261,15 +261,15 @@ func serve(dir string, watch bool) error {
 	server := http.Server{Handler: s.handler(host, key), ReadHeaderTimeout: 4 * time.Second, ReadTimeout: 25 * time.Second, WriteTimeout: 25 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 8192}
 	go server.Serve(l)
 	defer server.Close()
-	show := func() {
-		if err := openApp(url); err != nil {
+	show := func(focus bool) {
+		if err := openApp(url, focus); err != nil {
 			notify(err.Error())
 		}
 	}
 	pid, _ := resolvePID()
 	s.resolve = pid
 	if !watch || pid != "" {
-		go show()
+		go show(!watch)
 	}
 	stop := make(chan struct{})
 	go func() {
@@ -288,13 +288,15 @@ func serve(dir string, watch bool) error {
 					launch = s.observe(id)
 				}
 				s.Unlock()
-				if os.Remove(filepath.Join(dir, "abrir")) == nil || launch {
-					go show()
+				// Resolve solo abre la ventana si falta. Traerla al frente queda para quien la pide.
+				asked := os.Remove(filepath.Join(dir, "abrir")) == nil
+				if asked || launch {
+					go show(asked)
 				}
 			}
 		}
 	}()
-	waitForExit(show, func() { s.Lock(); defer s.Unlock(); s.tick(time.Now()); s.pause("Corte se ha cerrado.") })
+	waitForExit(func() { show(true) }, func() { s.Lock(); defer s.Unlock(); s.tick(time.Now()); s.pause("Corte se ha cerrado.") })
 	close(stop)
 	s.Lock()
 	s.tick(time.Now())

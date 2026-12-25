@@ -63,8 +63,9 @@ func focusWindow(hwnd uintptr) {
 	}
 }
 
-// openApp muestra la ventana abierta y solo crea otra si no queda ninguna.
-func openApp(url string) error {
+// openApp crea la ventana solo si no queda ninguna. Si ya existe, la trae al frente
+// cuando focus es true y, si no, la deja como esté, también minimizada.
+func openApp(url string, focus bool) error {
 	windowLock.Lock()
 	defer windowLock.Unlock()
 	if stale == nil {
@@ -74,7 +75,9 @@ func openApp(url string) error {
 		}
 	}
 	if hwnd := currentWindow(); hwnd != 0 {
-		focusWindow(hwnd)
+		if focus {
+			focusWindow(hwnd)
+		}
 		return nil
 	}
 	if e := launchApp(url); e != nil {

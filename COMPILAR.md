@@ -25,7 +25,7 @@ Si ya hay una copia instalada, abrir el ejecutable de otra carpeta inicia la cop
 2. Abre DaVinci Resolve. La ventana de Corte debería abrirse y mostrar «Resolve conectado».
 3. Inicia un proyecto de prueba y completa la primera fase. Comprueba que se conserva su tiempo y que el contador pasa a la segunda.
 4. Cierra DaVinci Resolve. Cuando termine su proceso, comprueba que el proyecto pasa a «En pausa» y que el reloj se detiene.
-5. Abre Resolve de nuevo. El proyecto debe conservar los tiempos y esperar a que pulses **Reanudar**.
+5. Abre Resolve de nuevo. El proyecto debe conservar los tiempos y esperar a que pulses **Reanudar**. Si la ventana de Corte seguía abierta o minimizada, debe quedarse como estaba.
 
 Para desinstalar, desactiva el inicio con Windows en Ajustes, guarda, elige **Pausar y salir** y elimina el acceso del escritorio y el ejecutable instalado. Guarda los datos de los proyectos que quieras conservar.
 
