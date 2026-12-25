@@ -25,9 +25,9 @@ func resolvePID() (string, error) {
 	}
 	return "", nil
 }
-func openApp(u string) error    { fmt.Println(u); return nil }
-func openFolder(u string) error { return nil }
-func notify(s string)           { fmt.Fprintln(os.Stderr, s) }
+func openApp(u string, focus bool) error { fmt.Println(u); return nil }
+func openFolder(u string) error          { return nil }
+func notify(s string)                    { fmt.Fprintln(os.Stderr, s) }
 func waitForExit(show, close func()) {
 	c := make(chan os.Signal, 1)
 	signal.Notify(c, os.Interrupt, syscall.SIGTERM)
